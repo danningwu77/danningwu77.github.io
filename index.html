@@ -888,8 +888,7 @@ const projects = {
     },
     tags: { zh: ['纪录片','视频导演','田野调查','城市研究'], en: ['Documentary','Film Direction','Field Research','Urban Studies'] },
     media: [
-      { type: 'placeholder', label: '[待补充 — 影片截帧]' },
-      { type: 'placeholder', label: '[待补充 — 田野调查记录]' }
+      { type: 'baidu', src: 'https://pan.baidu.com/s/1NVngrR71yu8wdoisB5pAXQ?pwd=33Ah', label: '观看纪录片 / Watch Documentary', code: '33Ah' }
     ]
   }
 };
@@ -973,6 +972,7 @@ function openModal(key) {
     if (m.type === 'image') return `<div class="modal-media-item"><div class="modal-media-label">${m.label}</div><img src="${m.src}" alt="${m.label}" onclick="openLightbox('${m.src}')"></div>`;
     if (m.type === 'pdf') { const isExt = m.src.startsWith('http'); return `<div class="modal-media-item modal-pdf-item"><div class="modal-media-label">${m.label}</div>${isExt ? '' : `<iframe class="modal-pdf-frame" src="${m.src}"></iframe>`}<a href="${m.src}" ${isExt ? 'target="_blank"' : 'download'} class="modal-pdf-download" style="${isExt?'margin-top:0':''}">↓ ${isExt ? 'View PDF' : 'Download PDF'}</a></div>`; }
     if (m.type === 'download') return `<div class="modal-media-item modal-pdf-item"><div class="modal-media-label">${m.label}</div><a href="${m.src}" download class="modal-pdf-download" style="margin-top:0">↓ Download ${m.ext || 'File'}</a></div>`;
+    if (m.type === 'baidu') return `<div class="modal-media-item modal-pdf-item"><a href="${m.src}" target="_blank" class="modal-pdf-download" style="margin-top:0">▶ ${m.label}</a>${m.code ? `<p style="margin:10px 0 0;font-size:0.85rem;color:#666;text-align:center;">提取码：${m.code}</p>` : ''}</div>`;
     return `<div class="modal-placeholder">${m.label}</div>`;
   }).join('');
   document.getElementById('modalOverlay').classList.add('open');
